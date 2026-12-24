@@ -8,7 +8,7 @@ Read these documents before making architectural, gameplay or story changes:
 
 - [Game design](docs/GAME_DESIGN.md): product vision, story, progression and gameplay.
 - [Development roadmap](docs/DEVELOPMENT_ROADMAP.md): baseline, architecture, milestones and verification.
-- Existing README, docs, package.json, source code and validation scripts for the actual implementation.
+- The [README](README.md), [architecture](docs/ARCHITECTURE.md), relevant design pages, package.json, source code and validation scripts for the actual implementation.
 - The original project blueprint (if retained in the repository) supplies background; the agreed five-track diagram and newer user decisions override its older specialization list.
 
 ## Working with Ufuoma
@@ -32,7 +32,7 @@ Read these documents before making architectural, gameplay or story changes:
 
 ## Development workflow
 
-1. Inspect the current repository and relevant documents; check Git status and existing changes. For the initial session, perform the baseline audit described in the roadmap before changing game code.
+1. Inspect the current repository and relevant documents; check Git status and existing changes.
 2. State the small goal, relevant files and how success will be tested. For a large change, propose the approach and get agreement first.
 3. Make the smallest coherent implementation. Preserve user changes and existing architectural checks. Avoid unnecessary dependencies; verify compatibility before upgrades.
 4. Use available scripts in package.json. At handover these include npm run check, npm run validate, npm run verify, npm run build and npm run dev. Confirm their actual meanings from the code. Test relevant player interactions in the browser, not only compilation.
@@ -40,8 +40,19 @@ Read these documents before making architectural, gameplay or story changes:
 6. Summarize changes, test results, known issues and the next small milestone. Update documentation when facts or decisions change. Maintain a clear distinction between completed and planned work.
 7. Keep secrets, node_modules, build outputs and local environment files out of Git. Preserve the lockfile when generated. Do not push, publish, delete major work, or change remote settings without authorization; respect existing Git configuration and review staged changes before committing.
 
-## Current starting point
+## Planning navigation
 
-The user extracted a Claude-generated ZIP into Last_Minute_Engineer, opened it in Antigravity, installed dependencies and successfully ran the Vite development server. Codex is installed and signed in. The user reports a rough single room and table, with no chapters. The simulation, interaction mechanics and architectural checks have not been independently audited. GitHub setup was requested in conversation but completion was not confirmed.
+The initial audit and local baseline are complete. Gameplay implementation is on hold during planning. Check the current request and Git state before resuming work. See the [Chapter 1 index](docs/CHAPTER_1.md) for current progress.
 
-Immediate task: read the repository, reconcile it with the roadmap, and deliver a concise read-only audit of implemented, partial, missing and unverified features. Recommend the next smallest Stage 0 milestone; do not modify gameplay until that plan is agreed.
+After the core reading above, open only the pages relevant to the task. Follow links when a dependency or contradiction needs checking.
+
+| Task | Start with | Follow as needed |
+|---|---|---|
+| Write a scene | [Week overview](docs/chapters/chapter_1/act_1/week_01/OVERVIEW.md) and the target day | [Continuity](docs/chapters/chapter_1/CONTINUITY.md), relevant character and location pages |
+| Design an investigation | Assignment page and [curriculum](docs/chapters/chapter_1/CURRICULUM.md) | Equipment brief, [reference cases](docs/engineering/VALIDATION_CASES.md) and the handover to the next scene |
+| Check story or approvals | [Decisions](docs/chapters/chapter_1/DECISIONS.md) and [story arc](docs/chapters/chapter_1/STORY_ARC.md) | Corresponding source page and latest explicit user decision |
+| Plan equipment visuals | Relevant equipment page and [visual guide](docs/SG2_VISUAL_GUIDE.md) | Station layout and asset provenance |
+
+Keep daily chronology, multi-day assignments and reusable equipment specifications separate. Link shared facts instead of copying them. Give each new planning page a status, scope and link back to the index. Split lengthy pages at natural scene or topic boundaries. Add pages when material exists.
+
+Record decisions alongside their source, update the chapter index when progress changes, and track consequences and learning coverage when applicable. Verify relative links, heading targets and referenced assets after moving content. Distinguish approved direction, draft scenes, engineering assumptions and verified implementation.

@@ -2,7 +2,7 @@
 
 **Visual development 01** / Last Minute Engineer / Palm Road Station 03
 
-**Approved visual direction.** The Meridian identity and SG-2 concepts set the quality target for future modelling. Use the front panel as the primary reference and apply the assembly and installation corrections below. The [product brief](STATIONGUARD.md) governs instrument behaviour. The [station drawings](STATION_03.md) govern placement. Neither the screen examples nor the terminal artwork document the field incident.
+**Approved visual direction.** The Meridian identity and SG-2 concepts set the quality target for future modelling. Use the front panel as the primary reference and apply the assembly and installation corrections below. The [product brief](equipment/STATIONGUARD.md) governs instrument behaviour. The [station drawings](world/STATION_03.md) govern placement. Neither the screen examples nor the terminal artwork document the field incident.
 
 ![StationGuard SG-2 front panel](visuals/sg2/front.png)
 

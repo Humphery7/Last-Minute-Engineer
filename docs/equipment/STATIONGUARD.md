@@ -1,6 +1,6 @@
 # StationGuard SG-2 • Product architecture
 
-**Status** — **Approved for game design.** Meridian's SG-2 is the dual-pump panel monitor at [Palm Road](STATION_03.md). Its physical design direction, four assemblies, monitoring and alarm functions, interface roles, documentation set and A–C revision history are agreed.
+**Status** — **Approved for game design.** Meridian's SG-2 is the dual-pump panel monitor at [Palm Road](../world/STATION_03.md). Its physical design direction, four assemblies, monitoring and alarm functions, interface roles, documentation set and A–C revision history are agreed.
 
 **Still open** — Validate dimensions, component choices, electrical limits, timings and diagnostic register assignments before implementation. Workshop examples do not establish the installed configuration, authority to inhibit a pump or cause of the field incident. Detailed dialogue and sample records remain drafts.
 
@@ -12,7 +12,7 @@ Omiwa already has a controller that fills the elevated tank. Emeka wants a consi
 
 ## What the player sees
 
-See the [SG-2 visual guide](SG2_VISUAL_GUIDE.md) for the approved Meridian identity, product views and modelling corrections.
+See the [SG-2 visual guide](../SG2_VISUAL_GUIDE.md) for the approved Meridian identity, product views and modelling corrections.
 
 A charcoal metal case mounts through the electrical cabinet door with a pale grey bezel, recessed keys, replaceable station label and rear plug-in terminal blocks. Initial envelope target 192 × 144 × 125 mm, width × height × depth, excluding plugs and cable space. Check door swing, supports, heat, clearances and readability before settling dimensions. The station operator normally sees the utility screen elsewhere. Do not place this faceplate in the operations room.
 

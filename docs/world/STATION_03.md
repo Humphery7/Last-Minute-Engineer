@@ -1,6 +1,6 @@
 # Station 03 • The water behind the panel
 
-**Approved setting for [Chapter 1](CHAPTER_1.md#1500--the-station-drawing).** Omiwa Regional Water Service, Palm Road Station 03, shift lead Sade Lawal and the station's functional design are agreed. Equipment ratings, settings and calculations are preliminary design values for the fictional station. Validate them against selected equipment and operating cases before simulation. The diagrams describe relationships for gameplay. They omit construction, protection coordination and commissioning detail. The field failure and its contributing factors remain unresolved.
+**Approved setting for [Chapter 1](../chapters/chapter_1/act_1/week_01/DAY_01.md#1500--the-station-drawing).** Omiwa Regional Water Service, Palm Road Station 03, shift lead Sade Lawal and the station's functional design are agreed. Equipment ratings, settings and calculations are preliminary design values for the fictional station. Validate them against selected equipment and operating cases before simulation. The diagrams describe relationships for gameplay. They omit construction, protection coordination and commissioning detail. The field failure and its contributing factors remain unresolved.
 
 ## The customer and the people on shift
 
@@ -78,7 +78,7 @@ flowchart TD
 
 ## Drawing 04 • Who knows what, and who acts?
 
-The [approved SG-2 architecture](STATIONGUARD.md) defines the internal assemblies and interface roles of the StationGuard block. Its workshop alarm contact and example register map are provisional.
+The [approved SG-2 architecture](../equipment/STATIONGUARD.md) defines the internal assemblies and interface roles of the StationGuard block. Its workshop alarm contact and example register map are provisional.
 
 ```mermaid
 flowchart LR

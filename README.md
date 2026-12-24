@@ -1,6 +1,8 @@
 # The Last Minute Engineer (working title)
 
-Chapter 1: title screen, character creation, a day-one prelude, then mission 1 (the dead 5 V board).
+The prototype includes a title screen, character creation, a day-one prelude and the dead 5 V board mission.
+
+Start at the [Chapter 1 planning index](docs/CHAPTER_1.md) for the story, assignments, equipment and current writing progress.
 
     npm install
     npm run dev        # play
