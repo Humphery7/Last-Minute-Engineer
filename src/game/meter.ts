@@ -8,11 +8,18 @@ export async function solveBoard(sim: SimBackend, d1: D1State): Promise<SimResul
 export async function readMeter(sim: SimBackend, dial: number, red: TP | null, black: TP | null, d1: D1State): Promise<Reading> {
   const range = DIAL[dial].range;
   if (!range) return { text: "", unit: "", value: null };
-  if (!red || !black) return { text: range === 20 ? "0.000" : "00.0", unit: "V", value: null };
+  if (!red || !black) return { text: "LEAD", unit: "", value: null };
   const a = TP_NODE[red], b = TP_NODE[black];
-  const r = await sim.solve({ lines: netlist(d1, a === b ? [] : [`Rmeter ${a} ${b} 10Meg`]) }); // the meter loads the circuit with 10 Mohm
-  if (r.error) return { text: "Err", unit: "", value: null };
-  const v = r.nodeV[a] - r.nodeV[b];
+  const error: Reading = { text: "Err", unit: "", value: null };
+  let result: SimResult;
+  try {
+    result = await sim.solve({ lines: netlist(d1, a === b ? [] : [`Rmeter ${a} ${b} 10Meg`]) });
+  } catch {
+    return error;
+  }
+  if (result.error) return error;
+  const v = result.nodeV[a] - result.nodeV[b];
+  if (!Number.isFinite(v)) return error;
   if (Math.abs(v) >= range) return { text: "1", unit: "V", value: v }; // over-range
   return { text: v.toFixed(range === 20 ? 3 : 1), unit: "V", value: v };
 }

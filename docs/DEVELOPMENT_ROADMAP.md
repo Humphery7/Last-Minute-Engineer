@@ -96,6 +96,8 @@ A separate component-rating system should evaluate voltage/current/power and mod
 
 ## 4. Incremental milestones
 
+**Current priority** — [Checkpoint 1](CHECKPOINT_01.md) spans Stage 0 and the opening through Week 5 of Stage 1. Pause later content planning until this stretch is playable and verified. The prototype builds and passes the existing checks. The first DC meter increment passed automated and browser checks. The Bench 03 visual pass and camera return are ready for review.
+
 All stages must produce playable, testable increments. The acceptance checks below are recommended development gates, not claims of completed work.
 
 ### Stage 0 — Technical proof of concept (current priority)
@@ -116,7 +118,7 @@ Goal: prove integration among the 3D world, interactive instrument and real circ
 
 Goal: deliver a complete continuous Meridian Instruments/StationGuard workplace storyline that introduces engineering across disciplines.
 
-- Agree on detailed narrative and an interdisciplinary curriculum spanning the three planned acts (see GAME_DESIGN.md). Translate it into evidence-based missions tied to StationGuard.
+- Build the agreed opening and first five weeks in playable increments. Resume detailed planning for Weeks 6–10 after Checkpoint 1.
 - Deliver a small vertical slice first: environment, colleague dialogue, documentation, engineering objective, simulation-backed interaction, consequences and progression. Review its visual quality and teaching experience with Ufuoma before expanding.
 - Build out the workshop and offices, main characters, instrument set, interactive laptop/phone and mission content.
 - Expand simulation capabilities only as the curriculum demands. Add real measurements, experiments and meaningful decision outcomes.
@@ -164,7 +166,11 @@ Industry storylines let players use their acquired skills at new employers. The 
 | [Meridian branding and SG-2 visual references](SG2_VISUAL_GUIDE.md) | Approved quality target. Production models and live displays remain planned. |
 | [StationGuard SG-2](equipment/STATIONGUARD.md) dual-pump monitor | Architecture and product direction approved. Implementation pending. Validate interfaces, operating limits and alarm behaviour before relying on them in a mission. |
 | [HT-04 as the first independent assignment](chapters/chapter_1/assignments/01_HT04.md) | Approved design, pending implementation. Retain the original supply board as a regression case. Verify the two indicator branches, open and closed references, meter loading and evidence-based release or hold. The prototype's 20 Ω load and 1N4148 overcurrent scenario do not carry over. |
-| [Assignment 02](chapters/chapter_1/assignments/02_BETWEEN_READINGS.md) | Multi-day investigation approved. Detailed experiments and acceptance criteria remain open. |
+| [Assignment 02](chapters/chapter_1/assignments/02_BETWEEN_READINGS.md) | Detailed investigation and acceptance criteria approved. Friday customer presentation depends on the booking and shift cover. Implementation pending. |
+| [Assignment 03](chapters/chapter_1/assignments/03_LT101.md) | Week 2 playthrough approved, including the two reference heights and supervised visit. Bench model provisional. Implementation pending. |
+| [Assignment 04](chapters/chapter_1/assignments/04_K3.md) | Detailed Week 3 assignment approved. Electrical examples checked analytically. Contact model, acceptance requirements and implementation pending. |
+| [Assignment 05](chapters/chapter_1/assignments/05_WATER_DELIVERY.md) | Week 4 playthrough and field report approved. Implementation pending. |
+| [Assignment 06](chapters/chapter_1/assignments/06_FILL_REQUEST.md) | Week 5 playthrough and shortened procedure approved. Implementation pending. |
 | [Ten original engineering textbooks](library/INDEX.md) | Approved initial curriculum framework. Author and verify relevant sections alongside missions. The Day 1 reading list is a proposal. |
 | No penalty for seeking knowledge | Agreed. The prototype still deducts three reputation points per hint in `src/game/mission1.ts`. When revising assessment, verify that identical work receives the same review outcome and reputation with or without help. |
 | Adapt existing Claude prototype | Baseline audited. See [planning index](CHAPTER_1.md) for design progress. |

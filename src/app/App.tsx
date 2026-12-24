@@ -21,7 +21,7 @@ export default function App() {
   const [, setTick] = useState(0), bump = useCallback(() => setTick(t => t + 1), []);
   const [phase, setPhaseState] = useState<Phase>("title"), setPhase = (p: Phase) => { phaseRef.current = p; setPhaseState(p); };
   const [profile, setProfile] = useState<PlayerProfile | null>(null), saved = useRef<PlayerProfile | null>(loadProfile()), [prelude, setPrelude] = useState<Dialogue | null>(null);
-  const [fps, setFps] = useState(0), [hint, setHint] = useState(""), [state, setState] = useState("hands free"), [low, setLow] = useState(false), [err, setErr] = useState(""), [controls, setControls] = useState(true);
+  const [fps, setFps] = useState(0), [hint, setHint] = useState(""), [state, setState] = useState("hands free"), [low, setLow] = useState(false), [err, setErr] = useState(""), [controls, setControls] = useState(false);
   const [laptop, setLaptop] = useState(false), [tab, setTab] = useState<Tab>("Mail"), [opened, setOpened] = useState(false), [partOpen, setPartOpen] = useState(false), [failOpen, setFailOpen] = useState(false);
 
   useEffect(() => {

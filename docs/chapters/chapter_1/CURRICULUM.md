@@ -11,11 +11,15 @@ Read across a row to distinguish exposure from practice and assessment. These ar
 | Semiconductor behaviour | [D1 investigation](assignments/01_HT04.md) | Compare orientation, isolation and replacement data | Distinguish a failed device from an unknown failure mechanism |
 | Instrument loading | [Optional HT-04 detour](../../equipment/HT_04.md) | Compare direct and sequential readings | No mandatory assessment planned |
 | Documentation and test design | [Grey cases](act_1/week_01/DAY_01.md) | [Handover](assignments/01_HT04.md) and [Tuesday records](act_1/week_01/DAY_02.md) | A colleague can repeat the work and identify uncertainty |
-| Triggering, period and bandwidth | [Assignment 02](assignments/02_BETWEEN_READINGS.md) | Scope and generator experiments pending | Criteria open |
-| RC dynamics | [Assignment 02](assignments/02_BETWEEN_READINGS.md) | Charging and discharge experiments pending | Criteria open |
-| Sampling, missed events and aliasing | [Tuesday question](act_1/week_01/DAY_02.md) | [Assignment 02](assignments/02_BETWEEN_READINGS.md) | Criteria open |
-| Power systems and motors | [Station review](act_1/week_01/DAY_01.md#1500--the-station-drawing) | Proposed [pump and feeder work](../../world/STATION_03.md) | Open |
-| Control systems | [Tank example](../../world/STATION_03.md) | Feedback and delayed measurements pending | Open |
+| Triggering, period and bandwidth | [Assignment 02](assignments/02_BETWEEN_READINGS.md) | Two-channel recording | Recover period and distinguish an unarmed acquisition from a quiet trace |
+| RC dynamics | [Assignment 02](assignments/02_BETWEEN_READINGS.md) | Capacitor comparison | Explain why the filtered signal may never cross the threshold |
+| Sampling, missed events and aliasing | [Tuesday question](act_1/week_01/DAY_02.md) | [Wednesday](act_1/week_01/DAY_03.md) | Separate missed pulses from aliases using independent observations |
+| Technical communication | [Tuesday minutes](act_1/week_01/DAY_02.md) | [Friday presentation or rehearsal](act_1/week_01/DAY_05.md) | Explain a measurement limit, distinguish workshop and field evidence and correct unsupported claims |
+| Sensor conversion and reference height | [Level bench](../../equipment/LEVEL_BENCH.md) | [Site visit](act_1/week_02/DAY_08.md) | Reconcile heights or identify missing reference evidence |
+| ADC and firmware quality | [Receiver check](act_1/week_02/DAY_07.md) | Compare currents and codes | Distinguish valid zero, lost current and stale data |
+| Inductive switching and relay release | [K3 investigation](assignments/04_K3.md) | Compare two protected drivers | Explain voltage stress and distinguish coil current decay from observed contact motion |
+| Power systems and motors | [Station review](act_1/week_01/DAY_01.md) | [Week 4](assignments/05_WATER_DELIVERY.md) | Distinguish field speed, shaft speed, electrical input and delivered water |
+| Control systems | [Tank example](../../world/STATION_03.md) | [Week 5](assignments/06_FILL_REQUEST.md) | Reproduce opposite requests at one level and identify the required history |
 | Communications | [Remote indication](act_1/week_01/DAY_01.md) | Gateway and telemetry work pending | Open |
 | Embedded systems | [SG-2 event viewer](../../equipment/STATIONGUARD.md) | Sample validity, conversion and timing pending | Open |
 

@@ -13,6 +13,7 @@ export interface MissionUi { changed(): void; openReview(): void; closeLaptop():
 
 export class MissionController {
   game: GameState = newGame(); chat: Msg[] = []; choices: string[] = []; review: Review | null = null;
+  private measurementId = 0;
   private dial = 0; private red: TP | null = null; private black: TP | null = null; private reviewed = false; private d: Dialogue;
   constructor(private bench: Bench, private sim: SimBackend, private ui: MissionUi) {
     this.d = new Dialogue(MISSION1_INK, {}, level => { this.game.hints.push(level); ui.changed(); });
@@ -22,10 +23,16 @@ export class MissionController {
   onProbe(w: "red" | "black", id: TP | null) { if (w === "red") this.red = id; else this.black = id; void this.refresh(); }
   async refresh() {
     const b = this.bench, g = this.game;
-    b.setDisplay("----", "", this.dial || 1);
-    const r = await readMeter(this.sim, this.dial, this.red, this.black, g.d1); b.setDisplay(r.text, r.unit, this.dial);
-    if (this.dial && this.red && this.black && r.value !== null && Math.abs(r.value) < DIAL[this.dial].range) {
-      const last = g.log[g.log.length - 1], e = { red: this.red, black: this.black, v: r.value, afterFit: !!g.fitted };
+    const id = ++this.measurementId;
+    const { dial, red, black } = this;
+    const { d1, fitted } = g;
+    b.setDisplay("----", "", dial);
+    const r = await readMeter(this.sim, dial, red, black, d1);
+    // A probe, range or board change may have superseded this solve.
+    if (id !== this.measurementId) return;
+    b.setDisplay(r.text, r.unit, dial);
+    if (dial && red && black && r.value !== null && Math.abs(r.value) < DIAL[dial].range) {
+      const last = g.log[g.log.length - 1], e = { red, black, v: r.value, afterFit: !!fitted };
       if (!last || last.red !== e.red || last.black !== e.black || Math.abs(last.v - e.v) > 1e-6 || last.afterFit !== e.afterFit) g.log.push(e);
     }
     this.ui.changed();
@@ -34,6 +41,8 @@ export class MissionController {
   choose(i: number) { const text = this.choices[i]; this.d.choose(i); const o = this.d.advance(); this.chat = [...this.chat, { speaker: "You", text }, ...o.lines]; this.choices = o.choices; this.ui.changed(); }
   ask() { this.say("hub"); }
   async fit(p: FitPart) {
+    ++this.measurementId;
+    this.bench.setDisplay("----", "", this.dial);
     const g = this.game, b = this.bench; g.d1 = p; g.fitted = p; this.ui.partClosed();
     const r = await solveBoard(this.sim, p), f = ratingCheck(p, r.vars);
     if (f.length) { g.stage = "failed"; g.failure = f[0].text; b.setD1(p, true); b.smoke(true); b.setLed(false); this.say("burnt_part"); this.ui.failed(); }

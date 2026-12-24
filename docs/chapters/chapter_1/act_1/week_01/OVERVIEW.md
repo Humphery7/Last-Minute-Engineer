@@ -4,7 +4,7 @@
 
 [Monday](DAY_01.md) starts at home and ends with the utility invitation. The player follows a repair through Meridian, checks a fixture and visits the demonstration bench.
 
-[Tuesday](DAY_02.md) begins with the result of Monday's handover. The morning draft reaches the first utility conversation. The next writing task is the multi-day [Assignment 02](../../assignments/02_BETWEEN_READINGS.md).
+[Tuesday](DAY_02.md) begins with the result of Monday's handover. The morning draft reaches the first utility conversation. The afternoon begins the multi-day [Assignment 02](../../assignments/02_BETWEEN_READINGS.md).
 
 | Time | Focus | Read when needed |
 |---|---|---|
@@ -15,4 +15,6 @@
 | Afternoon | StationGuard and the operator's view | [Station](../../../../world/STATION_03.md) and [monitor](../../../../equipment/STATIONGUARD.md) |
 | Tuesday morning | Check the timeline | [Call](DAY_02.md) and [continuity](../../CONTINUITY.md) |
 
-The detailed dialogue and examples remain drafts unless explicitly agreed. See [decisions](../../DECISIONS.md) before adding a reveal. Later days remain open.
+[Wednesday](DAY_03.md) compares the filter and recorder. [Thursday](DAY_04.md) tests the recommendation with a colleague. [Friday](DAY_05.md) brings the investigation to the customer if coverage and equipment permit. Otherwise the team prepares a review for a later date.
+
+The detailed dialogue and examples remain drafts unless explicitly agreed. See [decisions](../../DECISIONS.md) before adding a reveal. Continue to [Week 2](../week_02/OVERVIEW.md).

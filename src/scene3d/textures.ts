@@ -18,16 +18,43 @@ export function concreteTex(s: Scene) {
 }
 export function pegTex(s: Scene) {
   return ctxTex(s, "peg", 1024, 512, (c, w, h) => {
-    c.fillStyle = "#a8895a"; c.fillRect(0, 0, w, h);
-    for (let y = 16; y < h; y += 32) for (let x = 16; x < w; x += 32) { c.fillStyle = "#2a2118"; c.beginPath(); c.arc(x, y, 4.5, 0, 7); c.fill(); c.fillStyle = "rgba(255,240,210,.25)"; c.fillRect(x - 5, y + 5, 10, 1.5); }
+    c.fillStyle = "#263544"; c.fillRect(0, 0, w, h);
+    for (let y = 16; y < h; y += 32) for (let x = 16; x < w; x += 32) { c.fillStyle = "#0c1420"; c.beginPath(); c.arc(x, y, 2.3, 0, 7); c.fill(); c.fillStyle = "rgba(255,240,210,.25)"; c.fillRect(x - 2, y + 3, 4, 1.5); }
   });
 }
-export function matTex(s: Scene) {
-  return ctxTex(s, "esd", 1024, 640, (c, w, h) => {
-    c.fillStyle = "#2d5c46"; c.fillRect(0, 0, w, h); c.strokeStyle = "rgba(255,255,255,.07)"; c.lineWidth = 1;
-    for (let x = 0; x < w; x += 32) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
-    for (let y = 0; y < h; y += 32) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
-    c.fillStyle = "rgba(255,255,255,.35)"; c.font = "bold 22px system-ui"; c.fillText("ESD SAFE WORKSURFACE", 24, h - 24);
-  });
+// Twin peaks from docs/visuals/sg2/symbol.svg. All other workshop graphics are procedural.
+export function peaks(c: CanvasRenderingContext2D, x: number, y: number, scale: number) {
+  c.save(); c.translate(x, y); c.scale(scale, scale);
+  c.fillStyle = "#00c5be";
+  c.fill(new Path2D("M0 64 50 0 79 36 108 0 158 64H135L108 28 79 64 50 28 23 64Z"));
+  c.restore();
 }
 
+export function matTex(s: Scene) {
+  return ctxTex(s, "esd", 2048, 1200, (c, w, h) => {
+    c.fillStyle = "#163e49"; c.fillRect(0, 0, w, h);
+    const random = lcg(12);
+    c.fillStyle = "#c2eced18";
+    for (let i = 0; i < 90000; i++) c.fillRect(random()*w, random()*h, 1, 1);
+    for (let i = 0; i <= 100; i++) {
+      const x = 24 + i * 20;
+      c.fillStyle = i % 5 ? "#99e2de19" : "#99e2de40";
+      c.fillRect(x, 24, 1, h-48);
+      if (i < 58) c.fillRect(24, x, w-48, 1);
+      c.fillStyle = "#9cc6c8";
+      c.fillRect(x, 24, 2, i%5 ? 8 : 16);
+      if (!(i%5)) { c.font = "15px monospace"; c.fillText(String(i), x+4, 44); }
+    }
+    c.strokeStyle = "#83b0b4"; c.lineWidth = 2; c.strokeRect(24,24,w-48,h-48);
+    for(let x=124;x<w;x+=200) for(let y=124;y<h;y+=200) {
+      c.fillRect(x-6,y,13,1); c.fillRect(x,y-6,1,13);
+    }
+    c.fillStyle = "#102e39"; c.fillRect(390, 66, 465, 76);
+    peaks(c, 412, 85, .56); c.fillStyle = "#c1dee1"; c.font = "bold 29px system-ui";
+    c.fillText("MERIDIAN    /    ESD  03", 520, 114);
+    c.font = "bold 23px monospace"; c.fillText("STATIC CONTROL AREA    +    BENCH 03", 1180, 1090);
+    // Soft contact shading under the fixed PCB.
+    c.shadowBlur = 18; c.shadowColor = "#000"; c.fillStyle = "#102125";
+    c.fillRect(1110, 340, 484, 254);
+  });
+}

@@ -1,6 +1,6 @@
 # Day 2 • What the operator saw
 
-[Chapter 1](../../../../CHAPTER_1.md) · **Week 1 · draft through 09:20**
+[Chapter 1](../../../../CHAPTER_1.md) · **Week 1 · approved investigation, draft conversations**
 
 [Monday](DAY_01.md) · [Continuity](../../CONTINUITY.md) · [Utility staff](../../../../characters/UTILITY_STAFF.md)
 
@@ -97,3 +97,53 @@ If Chidi's original wording survived, Funmi asks him to show the supporting reco
 He opens an archived training capture beside the notebook. If the demo is on hold, use existing records only. The player can mark the display time, observation time and any genuine sample timestamp that is available. Leave unavailable times blank.
 
 [Continue to Assignment 02](../../assignments/02_BETWEEN_READINGS.md)
+
+## 09:35 • The last free recorder
+
+Chidi turns the laptop round. Tara wants the spare recorder back in its travel case by Thursday afternoon. Field services has promised it to another customer. If Meridian needs it for Friday, she can hire a second one, but she needs a reason to spend the money.
+
+> Tara — “Dayo says we can show the trend on the laptop. If I give that box back, what exactly won't we be able to show?”
+>
+> Funmi — “Give them the morning with both. And Chidi, let somebody else read the instructions this time.”
+
+Funmi asks the two graduates to propose how Meridian should record a short change during a repeatable workshop comparison. Nobody knows whether a short change occurred at Palm Road. The benchmark is a training requirement. [Assignment 02](../../assignments/02_BETWEEN_READINGS.md) owns the experiment and evidence criteria.
+
+## 10:00 • Chidi gets the trigger
+
+Kelechi leads them to an independent training board. Two channels on the oscilloscope have matching yellow and blue tags at the probe ends. Someone has put tape over the old label on a small recorder. Underneath it reads “50”. The player can check the setup menu to learn whether that means samples per second, line frequency or something else. The actual setting stays visible once found.
+
+Chidi volunteers to handle the generator. If the player offers him the scope, he admits he usually waits for someone else to set it up. Give him a real contribution either way. He notices the generator's load setting and calls for a check of the actual voltage before trusting the label.
+
+> Kelechi — “First show me what each box sees when nothing's changing.”
+
+Let the player start with a steady level, ask Kelechi to demonstrate one channel or compare the recorder and meter first. The low-voltage practice circuit is available even if Monday's panel remains on hold. The player can sit, lean closer to read the graticule, move between the bench and laptop, and freeze a capture without freezing the underlying experiment.
+
+## 11:15 • Save the quiet part
+
+The source is now sending a regular pulse. Chidi wants to crop the flat section to make the pulse easier to see. The player can save a close-up, a wider view or both. Ask him how he would recover the period from a photograph showing only one pulse. He keeps the uncropped acquisition when available. If they lost the context, they can rerun it.
+
+A beginner can ask Chidi to turn the timebase one step at a time while the player keeps an eye on the interval between edges. An experienced player can set up a single acquisition and then invite Chidi to reproduce it. If the scope is waiting for a trigger, the generator's output indicator and the channel settings are available for inspection. Avoid a floating arrow pointing directly at the answer.
+
+## 13:00 • Lunch
+
+If the player saved Chidi a seat as he asked yesterday, he arrives just in time to claim it. He unfolds a scrap of paper with a drawing of the two scope knobs he keeps mixing up. If he operated the instrument, he adds his own reminder beside the right one. If the player handled it, he asks for the next turn.
+
+Ebi's update depends on the actual tray record. If she is still waiting on a check, leave the matter open and let her name the next person responsible. Never use a passing practice trace to clear a production hold.
+
+## 14:15 • What would you show Tara?
+
+Back at the bench, give the player the source trace, the trace after the filter, a meter reading and the recorder's sample list from their own run. The player chooses which two to put side by side. Start with the evidence they selected.
+
+- If they choose the source and filtered signals, Chidi asks where the pulse lost height.
+- If they choose the scope and the recorder, he puts vertical marks at actual sample times.
+- If they choose the meter, he asks how long it watched before displaying one number.
+
+They can change their selection freely. If the board's output never reached the training threshold, a blank event list is consistent with that run. If they captured something different, keep their actual result. A missing capture means the run is inconclusive.
+
+## 16:30 • A label on the case
+
+The player leaves a one-sentence status alongside the setup record. Tara wants to know whether to release the recorder. A defensible answer today is “Keep it until we can distinguish a change lost at the board from one missed by the recorder.” A player who already separated the two earns a different request from Funmi.
+
+> Funmi — “Tomorrow, can somebody else get the same result without you touching the controls?”
+
+Save component settings, wiring, probe identities and raw records. Kelechi leaves the kit safe for the next shift. On the way out Chidi sends a picture of his handwritten knob labels to the player. The image contains no customer data. Allow a quiet evening at home or skip to [Wednesday](DAY_03.md).

@@ -95,9 +95,27 @@ export class Bench {
     if (e.code === "KeyF") this.setMode(this.mode === "bench" ? "walk" : "bench");
     if (e.code === "Escape") this.putDown();
   };
+  private walkView?: { position: Vector3; rotation: Vector3 };
+
   setMode(m: "bench" | "walk") {
-    this.mode = m; const c = this.camera;
-    if (m === "bench") { c.position.set(0.0, 1.22, -0.02); c.setTarget(new Vector3(0.03, 0.9, 0.47)); } else { c.position.set(0, 1.6, -1.1); c.setTarget(new Vector3(0, 0.95, 0.35)); }
+    const c = this.camera;
+    if (m === "bench" && this.mode === "walk") {
+      this.walkView = { position: c.position.clone(), rotation: c.rotation.clone() };
+    }
+    this.mode = m;
+    c.cameraRotation.setAll(0);
+    c.fov = 1.0;
+    if (m === "bench") {
+      c.position.set(0, 1.30, -0.025);
+      c.setTarget(new Vector3(0.035, 0.9, 0.435));
+    } else if (this.walkView) {
+      c.position.copyFrom(this.walkView.position);
+      c.rotation.copyFrom(this.walkView.rotation);
+      this.walkView = undefined;
+    } else {
+      c.position.set(0, 1.6, -1.1);
+      c.setTarget(new Vector3(0, 1.288, 0.35));
+    }
   }
   setLowQuality(on: boolean) {
     this.lowQ = on; this.engine.setHardwareScalingLevel(on ? Math.max(1.5, this.baseScale * 1.5) : this.baseScale); this.shadows.getShadowMap()!.refreshRate = on ? 0 : 1;
@@ -135,7 +153,7 @@ export class Bench {
     if (meta.kind === "dial") { this.ev.onDial(); return; }
     if (this.phase === "hold" && this.holding) {
       if (meta.kind === "tp") { this.placeId = meta.id; this.target.copyFrom(this.board.tpTip.get(meta.id)!); this.phase = "place"; }
-      else if (meta.kind === "bench" && hit?.pickedPoint) { this.target.set(clamp(hit.pickedPoint.x, -0.55, 0.55), TOP + 0.004, clamp(hit.pickedPoint.z, 0.12, 0.74)); this.phase = "putdown"; }
+      else if (meta.kind === "bench" && hit?.pickedPoint) { this.target.copyFrom(this.probeArea(hit.pickedPoint.x, TOP + 0.004, hit.pickedPoint.z)); this.phase = "putdown"; }
       return;
     }
     if ((this.phase === "idle" || this.phase === "retract") && meta.kind === "probe") { this.holding = meta.which; this.phase = "reach"; return; }
@@ -143,7 +161,7 @@ export class Bench {
   }
   /** Esc / right-click: put the probe in your hand down, otherwise put the multimeter down. */
   putDown() {
-    if (this.phase === "hold" && this.holding) { const t = this.rigs[this.holding].node.position; this.target.set(clamp(t.x, -0.55, 0.55), TOP + 0.004, clamp(t.z, 0.12, 0.74)); this.phase = "putdown"; }
+    if (this.phase === "hold" && this.holding) { const t = this.rigs[this.holding].node.position; this.target.copyFrom(this.probeArea(t.x, TOP + 0.004, t.z)); this.phase = "putdown"; }
     else if (this.mphase === "held") this.mphase = "lower";
   }
 
@@ -182,13 +200,17 @@ export class Bench {
     this.heldNode.getWorldMatrix().decompose(new Vector3(), hq, hp);
     m.root.position = Vector3.Lerp(this.benchPos, hp, e); m.root.rotationQuaternion = Quaternion.Slerp(this.benchQuat, hq, e); m.root.computeWorldMatrix(true);
   }
+  // Keep the rear instruments and right-hand work order clear of loose probes.
+  private probeArea(x: number, y: number, z: number) {
+    return new Vector3(clamp(x, -0.55, 0.36), y, clamp(z, 0.16, 0.64));
+  }
   private tipFromMouse(): Vector3 {
     const s = this.scene, hit = this.pickAt(), meta = hit?.pickedMesh?.metadata as Meta | undefined;
     if (meta?.kind === "tp") return this.board.tpTip.get(meta.id)!.add(new Vector3(0, 0.022, 0));
     const ray = s.createPickingRay(s.pointerX, s.pointerY, Matrix.Identity(), this.camera), y = TOP + 0.055;
     if (ray.direction.y > -1e-3) return this.target.clone();
     const t = (y - ray.origin.y) / ray.direction.y, p = ray.origin.add(ray.direction.scale(t));
-    return new Vector3(clamp(p.x, -0.55, 0.55), y, clamp(p.z, 0.12, 0.74));
+    return this.probeArea(p.x, y, p.z);
   }
   private moveProbe(rig: Rig, to: Vector3, speed: number, dt: number, tilt: number) {
     const k = 1 - Math.exp(-speed * dt); rig.node.position = Vector3.Lerp(rig.node.position, to, k);

@@ -1,3 +1,4 @@
+import { validateMeter } from "./validate-meter";
 import { Simulation } from "eecircuit-engine";
 import { netlist, ratingCheck, D1State } from "../src/content/chapter1/mission1.circuit";
 
@@ -5,12 +6,24 @@ import { MISSION1_INK } from "../src/content/chapter1/mission1.ink";
 import { PRELUDE_INK, SHOTS } from "../src/content/chapter1/prelude";
 import { Dialogue } from "../src/story/dialogue";
 const sim = new Simulation(); await sim.start();
-async function run(d1: D1State) {
-  sim.setNetList("t\n" + netlist(d1).join("\n") + "\n.op\n.end\n");
+async function solve(lines: string[]) {
+  sim.setNetList("t\n" + lines.join("\n") + "\n.op\n.end\n");
   const r = await sim.runSim(); const v: Record<string, number> = {};
   for (const d of r.data) v[d.name] = (d.values as number[])[0];
   return v;
 }
+const run = (d1: D1State) => solve(netlist(d1));
+await validateMeter({
+  async solve({ lines }) {
+    const vars = await solve(lines);
+    const nodeV: Record<string, number> = { "0": 0 };
+    for (const [name, v] of Object.entries(vars)) {
+      const match = /^v\((.+)\)$/.exec(name);
+      if (match) nodeV[match[1]] = v;
+    }
+    return { nodeV, vars };
+  },
+});
 let bad = 0;
 const check = (name: string, ok: boolean, info: string) => { console.log(ok ? "PASS" : "FAIL", name, info); if (!ok) bad++; };
 const f = await run("open");

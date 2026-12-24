@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian MD-20 • DC bench</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142333;background:radial-gradient(ellipse,#f5f4ec,#b2bfc4);font:15px system-ui}
+canvas{width:100vw;height:100dvh;display:block;touch-action:none;outline:none}
+header,nav,aside{position:fixed;left:3vw}header{top:4vh;pointer-events:none}b{letter-spacing:.14em;font-size:12px}h1{font-size:clamp(20px,4vw,54px);margin:0}
+nav{bottom:4vh;display:flex;gap:6px;flex-wrap:wrap}
+button,select{font:inherit;font-size:14px;background:#132435;color:white;padding:10px 12px;border:none;border-radius:6px;cursor:pointer}
+button:hover,select:hover{background:#046863}
+aside{left:auto;right:3vw;top:5vh;width:202px;background:#f8faf9eb;border-radius:14px;padding:18px;box-shadow:0 10px 40px #13243512}
+label{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:14px}select{padding:7px}
+aside button{margin-top:12px;width:100%}small{display:block;font-size:12px;line-height:1.5;color:#445461;margin-top:12px}
+#status{max-width:196px;font-size:14px}#selector{width:100%;margin-top:12px}
+@media(max-width:960px){body{display:flex;flex-direction:column;min-height:100dvh}canvas{height:57dvh;order:1}
+header,nav,aside{position:static;margin:6px 12px}header{display:flex;align-items:center;gap:10px}header b,header small{display:none}#status{max-width:none;margin:0}
+nav{order:2}aside{order:3;width:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px}
+aside button,#selector,label{width:auto;margin:0;gap:6px}button,select{padding:7px;font-size:13px}aside small{margin:0}}
+</style></head>
+<body><canvas aria-label="3D meter. Drag to rotate and scroll to zoom."></canvas>
+<header><b>MERIDIAN INSTRUMENTS</b><h1>MD-20</h1><p id="status" role="status">Loading meter…</p><small>Drag to rotate · Scroll to zoom<br>Click a pad to move its probe</small></header>
+<aside><b>DC TEST FIXTURE</b>
+<label>Source<select id="source"><option>5 V</option><option>12 V</option></select></label>
+<label>Black<select id="black" aria-label="Black probe"></select></label>
+<label>Red<select id="red" aria-label="Red probe"></select></label>
+<button id="swap">Reverse tips</button>
+<select id="selector" aria-label="Meter function"></select>
+<small>Two 100 kΩ resistors in series. MID is their junction. Both rows share the same three nodes.</small>
+<small>DC voltage only. Other functions and front keys are inactive.</small>
+</aside>
+<nav><button id="front">Front</button><button id="dial">Dial</button><button id="rear">Back</button><button id="stand">Stand</button><button id="range">Turn selector</button></nav>
+<script type="module" src="/art/md20/review.ts"></script></body></html>
