@@ -142,7 +142,7 @@ Build each track incrementally with specific tools, models, experiments, project
 
 ### Later — Industry storylines and product expansion
 
-Industry storylines let players use their acquired skills at new employers. Later candidates include a free experimentation workshop, advanced simulations, AI mentor, improved career progression, content authoring tools, accounts/cloud saves, hosting and public launch, and optional desktop packaging. Exact timing is undecided.
+Industry storylines let players use their acquired skills at new employers. The independent sandbox follows the Meridian experimentation bench and opens all supported equipment to players outside the story. Exact timing is undecided. Other candidates include advanced simulations, AI mentor, improved career progression, content authoring tools, accounts/cloud saves, hosting and public launch, and optional desktop packaging.
 
 ## 5. Quality and verification
 
@@ -158,6 +158,14 @@ Industry storylines let players use their acquired skills at new employers. Late
 | Decision | Status |
 |---|---|
 | Browser-first immersive engineering game; simulation-backed learning | Agreed vision |
+| Textbooks, notebook, company records, colleagues and an experimentation bench available throughout the career | Agreed design. |
+| [Experimentation and original projects](GAME_DESIGN.md#experimentation-and-original-projects) | Agreed order. Build the Meridian bench first, then the independent sandbox. Verify that players can save a circuit, reopen it, change a component and reproduce simulation-backed measurements. |
+| [Omiwa Regional Water Service and Palm Road Station 03](STATION_03.md), with Sade Lawal as shift lead | Approved setting and functional design. Validate equipment values before simulation. The field failure and incident witnesses remain open. |
+| [Meridian branding and SG-2 visual references](SG2_VISUAL_GUIDE.md) | Approved quality target. Production models and live displays remain planned. |
+| [StationGuard SG-2](STATIONGUARD.md) dual-pump monitor | Architecture and product direction approved. Implementation pending. Validate interfaces, operating limits and alarm behaviour before relying on them in a mission. |
+| [HT-04 as the first independent assignment](CHAPTER_1.md#0930--first-assignment) | Approved design, pending implementation. Retain the original supply board as a regression case. Verify the two indicator branches, open and closed references, meter loading and evidence-based release or hold. The prototype's 20 Ω load and 1N4148 overcurrent scenario do not carry over. |
+| [Ten original engineering textbooks](GAME_DESIGN.md#engineering-library) | Approved initial curriculum framework. Author and verify relevant sections alongside missions. The Day 1 reading list is a proposal. |
+| No penalty for seeking knowledge | Agreed. The prototype still deducts three reputation points per hint in `src/game/mission1.ts`. When revising assessment, verify that identical work receives the same review outcome and reputation with or without help. |
 | Adapt existing Claude prototype | Agreed starting point; audit pending |
 | Chapter 1 interdisciplinary Foundations, Meridian/StationGuard storyline | Agreed outline; detailed curriculum and missions pending |
 | Five tracks, Analog and power first, Semiconductors last | Agreed |

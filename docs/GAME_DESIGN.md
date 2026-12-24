@@ -57,6 +57,10 @@ After acquiring specialist skills, the player can apply them in different indust
 
 Meridian Instruments is a fictional engineering company developing industrial monitoring and protection equipment. The player is a newly recruited junior engineer. Meridian's major project, **StationGuard**, is a modular monitoring and protection system for regional water-utility pumping stations.
 
+The customer is **Omiwa Regional Water Service**. At [Palm Road Station 03](STATION_03.md) on the outskirts of Lagos, duty and standby pumps transfer treated water to an elevated tank that feeds the district by gravity. The utility controller manages pumping. StationGuard monitors conditions, records events and can request an inhibit through the controller. Independent plant protection stays in place.
+
+The [StationGuard SG-2](STATIONGUARD.md) is the approved dual-pump panel monitor. Players encounter its controls and indications first, then investigate its power, acquisition, processing and display assemblies using drawings, event logs and revision records. Engineering limits and the incident configuration remain open.
+
 Foundations follows a continuous workplace drama across a planned twelve in-story weeks. Early responsibilities introduce the player to the bench, documentation, tools and team. As the project develops, apparently unrelated technical issues reveal deeper design and organizational problems: undocumented changes, inadequate testing, cost substitutions, questionable design decisions and deadline pressure.
 
 The player must learn that getting equipment to work is not enough: engineering requires understanding systems, documenting evidence, managing trade-offs and taking responsibility for decisions.
@@ -69,15 +73,28 @@ The player must learn that getting equipment to work is not enough: engineering 
 | Kelechi Obi | Practical senior technician; understands equipment and the workshop. |
 | Dayo Adeleke | Hardware designer; can become defensive when design decisions are challenged. |
 | Tara Okafor | Project manager under commercial deadline pressure. |
-| Emeka Nwosu | Water utility technical representative; increasingly impatient with delays. |
+| Emeka Nwosu | Omiwa's technical representative, increasingly impatient with delays. |
+| Sade Lawal | Shift lead at Palm Road Station 03. Challenges Meridian to consider what operators can see and verify during a shift. |
 
-Characters should have distinct motives and perspectives, not simply dispense tutorials. Detailed personalities, dialogue, relationships and turning points still require development.
+### Recurring colleagues
+
+The [approved supporting cast](CHAPTER_1.md#supporting-employees) includes Bisola Adeyemi in reception and dispatch, Amina Garba in HR, Chidi Eze in graduate engineering, Ebi Okoro in assembly and Musa Danjuma in stores. Chidi joined six weeks earlier and becomes the player's closest workplace friend. They learn from each other, compete occasionally and discuss their ambitions as rotation approaches. His eventual specialization remains open.
 
 ### Three-act outline
 
 **Act 1 — New Engineer (weeks 1–3)**
 
+The player is a recent Nigerian engineering graduate living with their parents and younger sister in a modest, middle-class household. After several months of job hunting, they join Meridian for their first professional engineering role.
+
+Before the opening scene, players choose their name, gender, appearance, fictional Nigerian university and final-year engineering project. The [six project options](CHAPTER_1.md#character-creation) shape the player's bedroom, memories and conversations with colleagues. They confer no skill bonuses and leave all five specialization tracks open.
+
+Chapter 1 opens with a short personal sequence at home. The player checks their employment email, gets ready for their first day and travels to Meridian. See the [Day 1 draft](CHAPTER_1.md#before-the-first-shift) for proposed scene details.
+
+The family home is small and freely explorable. Players can spend time with family, pursue optional activities and return after work. Conversations at home can pick up on what happened during the working day.
+
 Join Meridian, meet the team, explore the workplace, get acquainted with documentation and instruments, take initial responsibilities, and begin participating in StationGuard. Introduce essential engineering practices through purposeful work.
+
+The first independent assignment is [HT-04](CHAPTER_1.md#0930--first-assignment). The player investigates Ebi's jumper tester, verifies what it can detect and recommends release or hold to Kelechi. Exploring meter loading is optional. The cause of the StationGuard field failure remains open.
 
 **Act 2 — Beneath the Surface (weeks 4–8)**
 
@@ -91,6 +108,14 @@ These acts are agreed at outline level. Detailed week-by-week events, tasks, dia
 
 ## 4. Gameplay
 
+### Story-driven time
+
+Meaningful actions advance the working day. Players can explore, study and repeat experiments at their own pace. Specific story events can introduce genuine deadlines. After work, players can spend time with family, study or sleep. The story can skip uneventful days across the twelve weeks of probation.
+
+Engineering simulations keep their own time. A jump to the next scene cannot stand in for measuring how a system behaves over time.
+
+### Engineering work
+
 The core player loop:
 
 1. Encounter a workplace engineering problem.
@@ -102,6 +127,48 @@ The core player loop:
 7. Test and evaluate the outcome.
 
 Not every task must follow the same steps. Players should consistently reason and make decisions rather than simply click through instructions.
+
+### Learning on the job
+
+Players choose how much support they need and can move between five resources throughout their careers. The engineering library grows as they encounter new work.
+
+| Resource | What the player can do |
+|---|---|
+| Engineering textbooks | Consult principles, diagrams, equations and worked examples. |
+| Personal notebook | Keep predictions, calculations, measurements and open questions together. |
+| Company knowledge base | Find drawings, datasheets, procedures and previous investigations relevant to the equipment. |
+| Experienced colleagues | Request a demonstration, discuss an observation or challenge an interpretation. |
+| Experimentation bench | Build and test ideas in simulation before applying them to assigned equipment. |
+
+Seeking knowledge never costs reputation, marks or opportunities. Assess the evidence players gather, the decisions they make and how they verify their work. Experienced players can proceed directly to investigation. Beginners can return to an explanation or experiment as often as needed.
+
+### Engineering library
+
+The ten original textbooks below form the agreed initial curriculum framework. Players can browse Meridian's engineering office bookshelf, consult several books while working, bookmark pages and make notes. Reading order follows the player's questions. No book is a prerequisite for an assignment.
+
+| Textbook | Coverage |
+|---|---|
+| Fundamentals of Electrical Engineering | Voltage, current, resistance, circuit analysis and AC theory |
+| Practical Electronics | Diodes, transistors, amplifiers and power supplies |
+| Electrical Machines and Power Systems | Transformers, motors, generation and distribution |
+| Introduction to Control Engineering | Feedback, modelling, stability and controllers |
+| Communication Engineering Fundamentals | Signals, modulation, transmission and noise |
+| Semiconductor Devices | Semiconductor physics and device operation |
+| Embedded Systems Engineering | Microcontrollers, programming, peripherals and interfacing |
+| Electrical Measurements and Instrumentation | Instruments, sensors, uncertainty and calibration |
+| Engineering Mathematics | Complex numbers, calculus, differential equations and transforms |
+| Practical Troubleshooting | Fault isolation, diagnostic methods and failure analysis |
+
+Develop each book incrementally alongside the work that calls for it. Build from introductory explanations to advanced treatments, with original diagrams, derivations, worked examples and interactive simulations. Connect the material to real applications, equipment and experiments players can reproduce at the bench.
+
+### Experimentation and original projects
+
+Players can design and build their own engineering projects from scratch. Two environments support this work.
+
+- **Meridian workshop, first.** During the story, players can use available company equipment and components to investigate questions of their own.
+- **Independent sandbox, later.** Outside the story, players have unrestricted access to all supported equipment and components.
+
+Players can collect parts from labelled drawers, inspect markings and datasheets, wire breadboards, connect a bench supply and operate instruments. They can change component values, measure voltages, currents and waveforms, save circuits for later and record discoveries in their notebook. Both environments use the same simulation rules and identify unsupported behaviour.
 
 ### Simulation-driven instruments and consequences
 
